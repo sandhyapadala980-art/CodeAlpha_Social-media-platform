@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Social App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="index">
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <h1>Mini Social</h1>
+          <p>Build your profile, share updates, and follow new people.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="current-user-label"></span>
+        <button id="logout-btn" class="secondary hidden">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="auth-section" class="card auth-card">
+      <div class="auth-panel">
+        <div>
+          <h2>Login</h2>
+          <p class="section-copy">Access your profile and manage your posts.</p>
+          <input id="login-username" placeholder="Username" />
+          <input id="login-password" type="password" placeholder="Password" />
+          <button id="login-btn">Login</button>
+        </div>
+        <div>
+          <h2>Create an account</h2>
+          <p class="section-copy">Join the network and start posting instantly.</p>
+          <input id="register-username" placeholder="Username" />
+          <input id="register-name" placeholder="Display Name" />
+          <input id="register-bio" placeholder="Bio" />
+          <input id="register-password" type="password" placeholder="Password" />
+          <button id="register-btn">Register</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="app-section" class="hidden">
+      <div class="toolbar card">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h2>Welcome back, <span id="current-user"></span></h2>
+        </div>
+        <div class="toolbar-actions">
+          <button id="refresh-btn" class="secondary">Refresh Feed</button>
+          <button id="logout-btn" class="secondary">Logout</button>
+        </div>
+      </div>
+
+      <div class="layout-grid">
+        <div class="main-column">
+          <article class="card post-creator">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Your space</p>
+                <h2>Create a new post</h2>
+              </div>
+            </div>
+            <textarea id="new-post-content" rows="5" placeholder="Write something interesting..."></textarea>
+            <button id="post-btn" class="primary">Post update</button>
+          </article>
+
+          <article class="card feed-card">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Live Feed</p>
+                <h2>Latest activity</h2>
+              </div>
+              <span class="tag">Real-time</span>
+            </div>
+            <div id="post-list"></div>
+          </article>
+        </div>
+
+        <aside class="card sidebar">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Community</p>
+              <h2>Suggested users</h2>
+            </div>
+          </div>
+          <ul id="user-list" class="user-list"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="message-box" class="message hidden"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

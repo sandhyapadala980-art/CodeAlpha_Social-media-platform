@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile - Mini Social</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="profile">
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-mark">P</div>
+        <div>
+          <h1>Profile</h1>
+          <p>Explore the user's recent posts, followers, and social stats.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="back-link" href="index.html">← Back to Feed</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card profile-banner">
+      <div>
+        <p class="eyebrow">Profile</p>
+        <h2 id="profile-name"></h2>
+        <p id="profile-bio"></p>
+        <p class="meta">@<span id="profile-username"></span></p>
+      </div>
+      <button id="follow-btn" class="primary">Follow</button>
+    </section>
+
+    <section class="profile-grid">
+      <article class="card profile-summary">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Social stats</p>
+            <h2>Connection overview</h2>
+          </div>
+        </div>
+        <div class="profile-meta">
+          <span><strong id="follower-count">0</strong> Followers</span>
+          <span><strong id="following-count">0</strong> Following</span>
+        </div>
+      </article>
+
+      <article class="card profile-posts">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Activity</p>
+            <h2>Recent posts</h2>
+          </div>
+        </div>
+        <div id="profile-posts"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
