@@ -18,8 +18,11 @@
       </div>
       <div class="header-actions">
         <span id="current-user-label"></span>
-        <button id="logout-btn" class="secondary hidden">Logout</button>
+        <button id="logout-header-btn" type="button" class="secondary hidden">Logout</button>
       </div>
+    </div>
+    <div class="page-status-bar">
+      <span id="page-status">Current page: Login / Register</span>
     </div>
   </header>
 
@@ -31,7 +34,7 @@
           <p class="section-copy">Access your profile and manage your posts.</p>
           <input id="login-username" placeholder="Username" />
           <input id="login-password" type="password" placeholder="Password" />
-          <button id="login-btn">Login</button>
+          <button type="button" id="login-btn">Login</button>
         </div>
         <div>
           <h2>Create an account</h2>
@@ -40,7 +43,7 @@
           <input id="register-name" placeholder="Display Name" />
           <input id="register-bio" placeholder="Bio" />
           <input id="register-password" type="password" placeholder="Password" />
-          <button id="register-btn">Register</button>
+          <button type="button" id="register-btn">Register</button>
         </div>
       </div>
     </section>
@@ -52,8 +55,8 @@
           <h2>Welcome back, <span id="current-user"></span></h2>
         </div>
         <div class="toolbar-actions">
-          <button id="refresh-btn" class="secondary">Refresh Feed</button>
-          <button id="logout-btn" class="secondary">Logout</button>
+          <button type="button" id="refresh-btn" class="secondary">Refresh Feed</button>
+          <button type="button" id="logout-btn" class="secondary">Logout</button>
         </div>
       </div>
 
@@ -67,7 +70,7 @@
               </div>
             </div>
             <textarea id="new-post-content" rows="5" placeholder="Write something interesting..."></textarea>
-            <button id="post-btn" class="primary">Post update</button>
+            <button type="button" id="post-btn" class="primary">Post update</button>
           </article>
 
           <article class="card feed-card">

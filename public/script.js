@@ -15,7 +15,16 @@ const showMessage = (text) => {
 };
 
 const getCurrentUser = () => {
-  return JSON.parse(localStorage.getItem('miniSocialUser') || 'null');
+  try {
+    return JSON.parse(localStorage.getItem('miniSocialUser') || 'null');
+  } catch {
+    localStorage.removeItem('miniSocialUser');
+    return null;
+  }
+};
+
+const isValidUser = (user) => {
+  return user && user.id && user.username && user.name;
 };
 
 const setCurrentUser = (user) => {
@@ -143,22 +152,41 @@ const submitPost = async () => {
   showMessage('Post published');
 };
 
+const setPageStatus = (text) => {
+  const status = document.getElementById('page-status');
+  if (status) status.textContent = `Current page: ${text}`;
+};
+
 const initIndex = async () => {
-  const user = getCurrentUser();
+  let user = getCurrentUser();
   const authSection = document.getElementById('auth-section');
   const appSection = document.getElementById('app-section');
   const currentUserLabel = document.getElementById('current-user');
+  const logoutHeaderBtn = document.getElementById('logout-header-btn');
+
+  if (!isValidUser(user)) {
+    clearCurrentUser();
+    user = null;
+  }
 
   if (user) {
     authSection.classList.add('hidden');
     appSection.classList.remove('hidden');
     currentUserLabel.textContent = `${user.name} (@${user.username})`;
+    if (logoutHeaderBtn) {
+      logoutHeaderBtn.classList.remove('hidden');
+    }
+    setPageStatus('Dashboard');
     await loadFeed();
     await loadUsers();
   } else {
     authSection.classList.remove('hidden');
     appSection.classList.add('hidden');
     currentUserLabel.textContent = '';
+    if (logoutHeaderBtn) {
+      logoutHeaderBtn.classList.add('hidden');
+    }
+    setPageStatus('Login / Register');
   }
 };
 
@@ -201,11 +229,19 @@ const initProfile = async () => {
 };
 
 const attachIndexHandlers = () => {
-  document.getElementById('login-btn').onclick = login;
-  document.getElementById('register-btn').onclick = register;
-  document.getElementById('logout-btn').onclick = logout;
-  document.getElementById('post-btn').onclick = submitPost;
-  document.getElementById('refresh-btn').onclick = loadFeed;
+  const loginBtn = document.getElementById('login-btn');
+  const registerBtn = document.getElementById('register-btn');
+  const logoutBtns = document.querySelectorAll('#logout-btn');
+  const logoutHeaderBtn = document.getElementById('logout-header-btn');
+  const postBtn = document.getElementById('post-btn');
+  const refreshBtn = document.getElementById('refresh-btn');
+
+  if (loginBtn) loginBtn.addEventListener('click', login);
+  if (registerBtn) registerBtn.addEventListener('click', register);
+  logoutBtns.forEach((button) => button.addEventListener('click', logout));
+  if (logoutHeaderBtn) logoutHeaderBtn.addEventListener('click', logout);
+  if (postBtn) postBtn.addEventListener('click', submitPost);
+  if (refreshBtn) refreshBtn.addEventListener('click', loadFeed);
 };
 
 window.addEventListener('DOMContentLoaded', () => {
